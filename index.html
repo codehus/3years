@@ -33,11 +33,11 @@
 
   <img src="img/oficial.png" alt="Cosita" class="absolute h-full w-auto object-bottom opacity-50">
 
-  <div id="app" class="w-11/12 max-w-md text-center">
+  <div id="app" class="w-full flex justify-center">
 
     <!-- Tarjeta Principal -->
-    <div v-if="!showHiddenMessage" class="bg-white/90 backdrop-blur-md rounded-xl shadow-lg p-6 mb-5 animate-fadeIn">
-      <div class="text-2xl sm:text-3xl font-bold text-pink-700">Para ti, Cosita ❤️</div>
+    <div v-if="!showHiddenMessage" class="bg-white/90 backdrop-blur-md rounded-2xl shadow-2xl p-8 sm:p-12 mb-5 animate-fadeIn w-11/12 sm:w-3/4 mx-auto">
+      <div class="text-3xl sm:text-4xl font-bold text-pink-700">Para ti, Cosita ❤️</div>
       <div class="mt-4 text-gray-700 text-base sm:text-lg leading-relaxed">
         En este año más contigo, tu nombre dejó de ser palabra para volverse refugio, latido y hogar.
         <br><br>
@@ -54,8 +54,8 @@
     </div>
 
     <!-- Línea de tiempo interactiva -->
-    <div v-if="showHiddenMessage" class="bg-white/90 backdrop-blur-md rounded-xl shadow-lg p-6 animate-fadeIn">
-      <div class="text-2xl sm:text-3xl font-bold text-pink-700">Nuestra Historia</div>
+    <div v-if="showHiddenMessage" class="bg-white/90 backdrop-blur-md rounded-xl shadow-lg p-6 animate-fadeIn w-11/12 sm:w-3/4 mx-auto">
+      <div class="text-3xl sm:text-4xl font-bold text-pink-700">Nuestra Historia</div>
       <span class="text-gray-600 italic text-sm sm:text-base">Relatos lacónicos</span>
       <div class="relative border-l-4 border-pink-700 pl-4 mt-5 text-left">
         <div v-if="currentEvent" class="mb-5 transition-all duration-500">
