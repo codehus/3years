@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Cosita</title>
+  <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+<style>
+  @keyframes floatUp {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-200px); opacity: 0; }
+  }
+
+  @keyframes floatDown {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(200px); opacity: 0; }
+  }
+
+  .animate-floatUp {
+    animation: floatUp 5s linear forwards;
+    position: fixed;
+    pointer-events: none;
+  }
+
+  .animate-floatDown {
+    animation: floatDown 5s linear forwards;
+    position: fixed;
+    pointer-events: none;
+  }
+  </style>
+</head>
+<body class="m-0 h-screen font-sans bg-gradient-to-br from-pink-300 via-pink-100 to-pink-200 flex justify-center items-center overflow-hidden relative">
+
+  <img src="img/oficial.png" alt="Cosita" class="absolute h-full w-auto object-bottom opacity-50">
+
+  <div id="app" class="w-11/12 max-w-md text-center">
+
+    <!-- Tarjeta Principal -->
+    <div v-if="!showHiddenMessage" class="bg-white/90 backdrop-blur-md rounded-xl shadow-lg p-6 mb-5 animate-fadeIn">
+      <div class="text-2xl sm:text-3xl font-bold text-pink-700">Para ti, Cosita ❤️</div>
+      <div class="mt-4 text-gray-700 text-base sm:text-lg leading-relaxed">
+        En este año más contigo, tu nombre dejó de ser palabra para volverse refugio, latido y hogar.
+        <br><br>
+        Gracias por acompañarme en este viaje,  
+        por tu ternura que calma,  
+        por tu luz que abraza,  
+        y por ese misterio hermoso que solo tú sabes ser.
+      </div>
+
+      <button @click="abrirHistoria"
+        class="mt-4 bg-pink-700 hover:bg-pink-800 text-white px-4 py-2 mt-5 rounded-lg text-base sm:text-lg font-serif transition duration-300">
+        ¿Recuerdas nuestra historia?
+      </button>
+    </div>
+
+    <!-- Línea de tiempo interactiva -->
+    <div v-if="showHiddenMessage" class="bg-white/90 backdrop-blur-md rounded-xl shadow-lg p-6 animate-fadeIn">
+      <div class="text-2xl sm:text-3xl font-bold text-pink-700">Nuestra Historia</div>
+      <span class="text-gray-600 italic text-sm sm:text-base">Relatos lacónicos</span>
+      <div class="relative border-l-4 border-pink-700 pl-4 mt-5 text-left">
+        <div v-if="currentEvent" class="mb-5 transition-all duration-500">
+          <div class="text-pink-700 text-3xl sm:text-4xl font-bold text-center my-3">{{ currentEvent.number }}<span> año</span></div>
+          <div class="text-pink-700 text-md sm:text-lg font-bold text-center">{{ currentEvent.date }}</div>
+          <div class="text-gray-700 text-sm sm:text-base italic mt-1 text-center">{{ currentEvent.text }}</div>
+        </div>
+      </div>
+      <button @click="nextEvent"
+        class="mt-4 bg-pink-700 hover:bg-pink-800 text-white px-4 py-2 rounded-lg text-base sm:text-lg font-serif transition duration-300">
+        Adelante >>>
+      </button>
+    </div>
+
+    <audio ref="player">
+      <source src="img/magic-heart.mp3" type="audio/mpeg">
+    </audio>
+
+  </div>
+
+</body>
+</html>
+
+  <script>
+    const { createApp } = Vue;
+
+    createApp({
+      data() {
+        return {
+          showHiddenMessage: false,
+          events: [
+            { number: '1º',date: 'Día que te conocí', text: 'El universo hizo una pausa, y en ese instante perfecto apareciste tú. Todo alrededor se detuvo, y mi mundo encontró un sentido nuevo y profundo. Desde ese momento, tu presencia se volvió el hilo invisible que sostiene cada emoción en mi vida.' },
+            { number: '2º',date: 'Proceso de madurez', text: 'Entre risas que despiertan recuerdos y nostalgias que abrazan el alma, surge una decisión cargada de esperanza. Con paso firme y sereno, el corazón se orienta hacia un mañana prometedor, iluminado por las lecciones del pasado. Así, cada instante presente se convierte en puente hacia nuevas oportunidades y sueños por construir.' },
+            { number: '3º',date: 'Proceso de estabilidad', text: 'No fue un instante, sino la acumulación de momentos que juntos tejieron nuestra historia. Cada segundo compartido dejó una huella imborrable en el alma, recordándonos la profundidad de lo vivido. Así, en esa suma de instantes, se encuentra la esencia de lo que fuimos y seguimos siendo.' },
+            { number: 'X',date: 'Nuevos relatos', text: 'Historias por contar...' }
+          ],
+          currentIndex: 0
+        }
+      },
+      computed: {
+        currentEvent() {
+          return this.events[this.currentIndex] || null;
+        }
+      },
+      methods: {
+        nextEvent() {
+          this.currentIndex = (this.currentIndex + 1) % this.events.length;
+        },
+        abrirHistoria() {
+          // Cambiamos el estado
+          this.showHiddenMessage = !this.showHiddenMessage;
+
+          // Reproducimos el audio
+          const player = this.$refs.player;
+          player.play().catch(err => {
+            console.log("No se pudo reproducir el audio:", err);
+          });
+        }
+      },
+      mounted() {
+        // Corazones flotando
+          setInterval(() => {
+            const heart = document.createElement("div");
+            heart.innerHTML = "❤️";
+            heart.style.fontSize = (18 + Math.random() * 22) + "px";
+            heart.style.left = Math.random() * 100 + "vw";
+
+            // Aleatoriedad: si sale desde arriba o abajo
+            if (Math.random() < 0.5) {
+              // desde abajo hacia arriba
+              heart.style.bottom = "0";
+              heart.className = "animate-floatUp text-white/90";
+            } else {
+              // desde arriba hacia abajo
+              heart.style.top = "0";
+              heart.className = "animate-floatDown text-white/90";
+            }
+
+            document.body.appendChild(heart);
+
+            // remover después de la animación
+            setTimeout(() => heart.remove(), 5000 + Math.random() * 2000);
+          }, 200);
+      }
+    }).mount('#app');
+  </script>
+
+
