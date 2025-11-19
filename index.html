@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <title>Cosita</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" integrity="sha512-…" crossorigin="anonymous" referrerpolicy="no-referrer" />
   <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
   <script src="https://cdn.tailwindcss.com"></script>
 <style>
@@ -36,9 +37,9 @@
   <div id="app" class="w-full flex justify-center">
 
     <!-- Tarjeta Principal -->
-    <div v-if="!showHiddenMessage" class="bg-white/90 backdrop-blur-md rounded-2xl shadow-2xl p-8 sm:p-12 mb-5 animate-fadeIn w-11/12 sm:w-3/4 mx-auto">
-      <div class="text-3xl sm:text-4xl font-bold text-pink-700">Para ti, Cosita ❤️</div>
-      <div class="mt-4 text-gray-700 text-base sm:text-lg leading-relaxed">
+    <div v-if="!showHiddenMessage" class="bg-white/90 backdrop-blur-md rounded-2xl shadow-2xl p-8 sm:p-12 mb-5 animate-fadeIn w-5/6 sm:w-4/5 mx-auto">
+      <div class="text-3xl sm:text-5xl font-bold text-pink-700">Para ti, Cosita ❤️</div>
+      <div class="mt-4 text-gray-700 text-base sm:text-2xl leading-relaxed">
         En este año más contigo, tu nombre dejó de ser palabra para volverse refugio, latido y hogar.
         <br><br>
         Gracias por acompañarme en este viaje,  
@@ -48,26 +49,32 @@
       </div>
 
       <button @click="abrirHistoria"
-        class="mt-4 bg-pink-700 hover:bg-pink-800 text-white px-4 py-2 mt-5 rounded-lg text-base sm:text-lg font-serif transition duration-300">
+        class="mt-4 bg-pink-700 hover:bg-pink-800 text-white px-4 py-2 mt-5 rounded-lg text-base sm:text-2xl font-serif transition duration-300">
         ¿Recuerdas nuestra historia?
       </button>
     </div>
 
     <!-- Línea de tiempo interactiva -->
-    <div v-if="showHiddenMessage" class="bg-white/90 backdrop-blur-md rounded-xl shadow-lg p-6 animate-fadeIn w-11/12 sm:w-3/4 mx-auto">
+    <div v-if="showHiddenMessage" class="bg-white/90 backdrop-blur-md rounded-xl shadow-lg p-6 animate-fadeIn w-5/6 sm:w-4/5 mx-auto">
       <div class="text-3xl sm:text-4xl font-bold text-pink-700">Nuestra Historia</div>
-      <span class="text-gray-600 italic text-sm sm:text-base">Relatos lacónicos</span>
+      <span class="text-gray-600 italic text-sm sm:text-xl">Relatos lacónicos</span>
       <div class="relative border-l-4 border-pink-700 pl-4 mt-5 text-left">
         <div v-if="currentEvent" class="mb-5 transition-all duration-500">
           <div class="text-pink-700 text-3xl sm:text-4xl font-bold text-center my-3">{{ currentEvent.number }}<span> año</span></div>
-          <div class="text-pink-700 text-md sm:text-lg font-bold text-center">{{ currentEvent.date }}</div>
-          <div class="text-gray-700 text-sm sm:text-base italic mt-1 text-center">{{ currentEvent.text }}</div>
+          <div class="text-pink-700 text-md sm:text-3xl font-bold text-center mb-3">{{ currentEvent.date }}</div>
+          <div class="text-gray-700 text-sm sm:text-2xl italic mt-1 text-center">{{ currentEvent.text }}</div>
         </div>
       </div>
-      <button @click="nextEvent"
-        class="mt-4 bg-pink-700 hover:bg-pink-800 text-white px-4 py-2 rounded-lg text-base sm:text-lg font-serif transition duration-300">
-        Adelante >>>
-      </button>
+      <div class="flex justify-between">
+        <button @click="nextEvent"
+          class="mt-4 bg-pink-700 hover:bg-pink-800 text-white px-4 py-2 rounded-lg text-base sm:text-2xl font-serif transition duration-300">
+          Adelante <i class="fa-solid fa-angles-right"></i>
+        </button>
+        <button @click="abrirHistoria"
+          class="mt-4 bg-pink-500 hover:bg-pink-600 text-white px-4 py-2 rounded-lg text-base sm:text-2xl font-serif transition duration-300">
+          <i class="fa-solid fa-house"></i>
+        </button>
+      </div >
     </div>
 
     <audio ref="player">
